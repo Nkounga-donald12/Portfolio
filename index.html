@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Donald Nkounga · Data Analyst · Alternance 2026</title>
+<meta name="description" content="Portfolio Data Analyst — Python · SQL · Power BI · ML · Agents IA. Alternance disponible septembre 2026 Paris."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08080d;--bg2:#0e0e16;--bg3:#13131e;
+  --card:rgba(255,255,255,0.035);--card2:rgba(255,255,255,0.055);
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --text:#f0f0f8;--muted:#8888a0;--muted2:#b0b0c8;
+  --v:#7c6dfa;--v2:rgba(124,109,250,0.12);--v3:rgba(124,109,250,0.06);
+  --a:#f59e0b;--a2:rgba(245,158,11,0.12);
+  --g:#22c55e;--g2:rgba(34,197,94,0.1);
+  --c:#06b6d4;--c2:rgba(6,182,212,0.12);
+  --r:#f43f5e;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--v);border-radius:2px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:99;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(8,8,13,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{font-weight:800;font-size:1.1rem;background:linear-gradient(135deg,#fff 0%,var(--v) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{font-size:0.8rem;color:var(--muted);text-decoration:none;font-weight:500;transition:color .2s;letter-spacing:0.02em}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{font-family:'JetBrains Mono',monospace;font-size:0.7rem;background:var(--v);color:#fff;padding:0.5rem 1.2rem;border-radius:4px;text-decoration:none;font-weight:700;letter-spacing:0.05em;transition:all .2s;display:flex;align-items:center;gap:0.5rem}
+.nav-cta:hover{background:#9d8ffb;transform:translateY(-1px)}
+.mobile-nav-toggle{display:none;cursor:pointer;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+.mobile-nav-toggle span{display:block;width:22px;height:2px;background:var(--text);border-radius:1px;transition:all .3s}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding:8rem 5% 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:0.12}
+.blob1{width:600px;height:600px;background:var(--v);top:-200px;right:-100px}
+.blob2{width:400px;height:400px;background:var(--c);bottom:-100px;left:-100px}
+.hero-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;width:100%}
+.hero-tag{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--v);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.7rem}
+.hero-tag::before{content:'';width:28px;height:1px;background:var(--v)}
+h1{font-size:clamp(3.2rem,7vw,6.5rem);font-weight:800;line-height:0.95;letter-spacing:-0.03em;margin-bottom:1.8rem}
+.grad-text{background:linear-gradient(135deg,#fff 30%,var(--v) 70%,var(--c) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.05rem;color:var(--muted2);max-width:540px;line-height:1.8;margin-bottom:2.5rem;font-weight:400}
+.hero-sub strong{color:var(--text);font-weight:600}
+.btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:4rem}
+.btn-p{display:inline-flex;align-items:center;gap:0.5rem;background:var(--v);color:#fff;padding:0.9rem 2rem;border-radius:6px;font-size:0.875rem;font-weight:700;text-decoration:none;transition:all .25s;letter-spacing:0.01em}
+.btn-p:hover{background:#9d8ffb;transform:translateY(-2px);box-shadow:0 8px 32px rgba(124,109,250,0.35)}
+.btn-o{display:inline-flex;align-items:center;gap:0.5rem;border:1px solid var(--border2);color:var(--text);padding:0.9rem 2rem;border-radius:6px;font-size:0.875rem;font-weight:600;text-decoration:none;transition:all .25s}
+.btn-o:hover{border-color:var(--v);color:var(--v);transform:translateY(-2px)}
+.stats-row{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--card)}
+.stat{padding:1.6rem 2rem;flex:1;min-width:140px;border-right:1px solid var(--border);position:relative}
+.stat:last-child{border-right:none}
+.stat-n{font-size:2.4rem;font-weight:800;line-height:1;margin-bottom:0.3rem;color:var(--text)}
+.stat-n.v{color:var(--v)}.stat-n.a{color:var(--a)}.stat-n.g{color:var(--g)}.stat-n.c{color:var(--c)}
+.stat-l{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+
+/* ── COMMON SECTION ── */
+.sec{padding:6rem 5%;max-width:1200px;margin:0 auto}
+.sec-full{padding:6rem 5%;border-top:1px solid var(--border)}
+.sec-inner{max-width:1200px;margin:0 auto}
+.tag{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--v);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.7rem;display:flex;align-items:center;gap:0.6rem}
+.tag::after{content:'';width:28px;height:1px;background:var(--v)}
+h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-0.025em;line-height:1.1;margin-bottom:0.7rem}
+.sec-desc{color:var(--muted2);font-size:0.95rem;max-width:560px;margin-bottom:3rem;line-height:1.75}
+
+/* ── WHY ME ── */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.why-card{background:var(--bg2);padding:2rem;transition:background .25s}
+.why-card:hover{background:var(--bg3)}
+.why-num{font-size:3rem;font-weight:800;color:var(--bg3);line-height:1;margin-bottom:1rem;-webkit-text-stroke:1px var(--border2)}
+.why-title{font-size:1rem;font-weight:700;margin-bottom:0.5rem;color:var(--text)}
+.why-text{font-size:0.85rem;color:var(--muted);line-height:1.7}
+.why-icon{font-size:1.6rem;margin-bottom:1rem}
+
+/* ── PROJECTS ── */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:all .3s;display:flex;flex-direction:column;position:relative}
+.proj-card::before{content:'';position:absolute;inset:0;border-radius:10px;padding:1px;background:linear-gradient(135deg,transparent,rgba(124,109,250,0));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:background .3s;z-index:0}
+.proj-card:hover::before{background:linear-gradient(135deg,rgba(124,109,250,0.5),rgba(6,182,212,0.3))}
+.proj-card:hover{transform:translateY(-6px);background:var(--card2);box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.proj-card.featured{border-color:rgba(124,109,250,0.3)}
+.proj-top{padding:1.8rem;position:relative;z-index:1}
+.status{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:0.45rem;padding:0.3rem 0.7rem;border-radius:3px;margin-bottom:1rem}
+.s-live{background:var(--g2);color:var(--g);border:1px solid rgba(34,197,94,0.2)}
+.s-done{background:var(--v2);color:var(--v);border:1px solid rgba(124,109,250,0.2)}
+.s-wip{background:var(--a2);color:var(--a);border:1px solid rgba(245,158,11,0.2)}
+.dot{width:5px;height:5px;border-radius:50%;background:currentColor}.s-live .dot,.s-wip .dot{animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.25}}
+.pname{font-size:1.25rem;font-weight:800;margin-bottom:0.5rem;letter-spacing:-0.015em}
+.pdesc{font-size:0.83rem;color:var(--muted);line-height:1.65}
+.pkpis{display:flex;gap:1.5rem;padding:0 1.8rem 1.2rem;flex-wrap:wrap;position:relative;z-index:1}
+.kpi-v{font-size:1.5rem;font-weight:800;color:var(--v);line-height:1}
+.kpi-v.a{color:var(--a)}.kpi-v.g{color:var(--g)}.kpi-v.c{color:var(--c)}
+.kpi-l{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin-top:0.15rem}
+.pfoot{padding:1rem 1.8rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;position:relative;z-index:1;margin-top:auto}
+.tags-row{display:flex;flex-wrap:wrap;gap:0.4rem}
+.t{font-family:'JetBrains Mono',monospace;font-size:0.62rem;padding:0.2rem 0.6rem;border-radius:3px;background:rgba(255,255,255,0.05);border:1px solid var(--border2);color:var(--muted2)}
+.plink{font-size:0.78rem;font-weight:600;color:var(--v);text-decoration:none;transition:opacity .2s;white-space:nowrap}
+.plink:hover{opacity:0.7}
+
+/* ── SPOTLIGHT PROJECT (Spotify) ── */
+.spotlight{background:linear-gradient(135deg,rgba(124,109,250,0.08),rgba(6,182,212,0.05));border:1px solid rgba(124,109,250,0.25);grid-column:span 2;display:grid;grid-template-columns:1.2fr 1fr;gap:0}
+.spotlight .proj-top{border-right:1px solid var(--border)}
+.spotify-chart{padding:1.8rem;display:flex;flex-direction:column;justify-content:space-between}
+.chart-title{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem}
+.model-compare{display:flex;flex-direction:column;gap:0.8rem}
+.model-row{display:flex;align-items:center;gap:0.8rem}
+.model-name{font-size:0.78rem;font-weight:600;min-width:130px;color:var(--muted2)}
+.bar-wrap{flex:1;background:rgba(255,255,255,0.06);border-radius:3px;height:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width 1.5s ease}
+.bar-v{background:linear-gradient(90deg,var(--v),var(--c))}
+.bar-muted{background:rgba(255,255,255,0.15)}
+.bar-pct{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--text);min-width:38px;text-align:right}
+.insight-box{background:rgba(124,109,250,0.08);border:1px solid rgba(124,109,250,0.2);border-radius:6px;padding:1rem;margin-top:1rem}
+.insight-label{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--v);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.3rem}
+.insight-val{font-size:0.85rem;color:var(--muted2);line-height:1.5}
+
+/* ── ROADMAP ── */
+.road-header{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+.road-h-text .rt{font-size:1rem;font-weight:700}
+.road-h-text .rs{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted);margin-top:0.3rem;letter-spacing:0.05em}
+.road-count{font-size:2.5rem;font-weight:800;color:var(--v);line-height:1}
+.road-table{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.road-row{display:grid;grid-template-columns:90px 1fr 2fr;align-items:center;gap:1.5rem;padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);background:var(--bg2);transition:background .2s}
+.road-row:last-child{border-bottom:none}
+.road-row:hover{background:var(--bg3)}
+.rday{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;line-height:1.4}
+.rname{font-weight:700;font-size:0.9rem}
+.rdesc{font-size:0.8rem;color:var(--muted);line-height:1.5}
+
+/* ── STACK ── */
+.stack-table{display:flex;flex-direction:column;gap:1.2rem}
+.stack-row{display:grid;grid-template-columns:150px 1fr;align-items:start;gap:1.5rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border)}
+.stack-row:last-child{border-bottom:none;padding-bottom:0}
+.stack-cat{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;padding-top:4px}
+.skills{display:flex;flex-wrap:wrap;gap:0.5rem}
+.sk{padding:0.38rem 0.85rem;border-radius:4px;font-size:0.8rem;font-weight:500;background:var(--card2);border:1px solid var(--border);color:var(--muted2);transition:all .2s;cursor:default}
+.sk:hover{border-color:var(--v);color:var(--v);background:var(--v3)}
+.sk.hot{background:var(--v2);border-color:rgba(124,109,250,0.3);color:var(--v);font-weight:600}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:start}
+.contact-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:2.5rem;display:flex;flex-direction:column;gap:1rem}
+.contact-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border:1px solid var(--border);border-radius:6px;text-decoration:none;color:var(--text);background:var(--card);transition:all .2s}
+.contact-item:hover{border-color:var(--v);transform:translateX(4px)}
+.contact-icon{width:40px;height:40px;border-radius:6px;background:var(--v2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.ci-lbl{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em}
+.ci-val{font-size:0.88rem;font-weight:500;margin-top:0.1rem}
+.cta-box{background:linear-gradient(135deg,var(--v),#9d8ffb);border-radius:10px;padding:2.5rem;color:#fff}
+.cta-avail{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;display:flex;align-items:center;gap:0.5rem;opacity:0.85;margin-bottom:1.2rem}
+.cta-h{font-size:1.8rem;font-weight:800;line-height:1.2;margin-bottom:0.8rem}
+.cta-p{font-size:0.88rem;opacity:0.8;line-height:1.7;margin-bottom:2rem}
+.btn-white{display:flex;align-items:center;justify-content:center;gap:0.5rem;background:#fff;color:var(--v);padding:0.9rem;border-radius:6px;font-weight:700;font-size:0.875rem;text-decoration:none;transition:all .2s;margin-bottom:0.7rem}
+.btn-white:hover{background:#f5f0ff;transform:translateY(-1px)}
+.btn-ghost{display:flex;align-items:center;justify-content:center;gap:0.5rem;border:1px solid rgba(255,255,255,0.3);color:#fff;padding:0.9rem;border-radius:6px;font-weight:600;font-size:0.875rem;text-decoration:none;transition:all .2s}
+.btn-ghost:hover{background:rgba(255,255,255,0.1)}
+
+/* ── FOOTER ── */
+footer{padding:2rem 5%;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.foot-l{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted)}
+.foot-links{display:flex;gap:1.5rem}
+.foot-links a{font-size:0.8rem;color:var(--muted);text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:var(--v)}
+
+/* ── REVEAL ── */
+.r{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.r.in{opacity:1;transform:none}
+.r.d1{transition-delay:.05s}.r.d2{transition-delay:.1s}.r.d3{transition-delay:.15s}.r.d4{transition-delay:.2s}.r.d5{transition-delay:.25s}
+
+/* ── DIVIDER ── */
+.div{border-top:1px solid var(--border)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .nav-links{display:none}.mobile-nav-toggle{display:flex}
+  #hero{padding:7rem 5% 3rem}
+  h1{font-size:2.8rem}
+  .stats-row{flex-direction:column}.stat{border-right:none;border-bottom:1px solid var(--border)}
+  .why-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .spotlight{grid-column:auto;grid-template-columns:1fr;grid-template-rows:auto auto}
+  .spotlight .proj-top{border-right:none;border-bottom:1px solid var(--border)}
+  .contact-grid{grid-template-columns:1fr}
+  .road-row{grid-template-columns:70px 1fr;gap:0.8rem}.rdesc{display:none}
+  .stack-row{grid-template-columns:1fr;gap:0.5rem}
+  footer{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:600px){
+  .sec{padding:4rem 4%}.sec-full{padding:4rem 4%}
+  .btns{flex-direction:column}.btn-p,.btn-o{justify-content:center}
+  nav{padding:0 4%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">DK.NKOUNGA</div>
+  <ul class="nav-links" style="list-style:none;display:flex;gap:2rem">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:nkounga.donald@icloud.com?subject=Demande de CV - Alternance Data Analyst" class="nav-cta">↓ Mon CV</a>
+  <button class="mobile-nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').style.display=document.querySelector('.nav-links').style.display==='flex'?'none':'flex';document.querySelector('.nav-links').style.flexDirection='column';document.querySelector('.nav-links').style.position='absolute';document.querySelector('.nav-links').style.top='64px';document.querySelector('.nav-links').style.left='0';document.querySelector('.nav-links').style.right='0';document.querySelector('.nav-links').style.background='rgba(8,8,13,0.98)';document.querySelector('.nav-links').style.padding='1.5rem 5%';document.querySelector('.nav-links').style.borderBottom='1px solid rgba(255,255,255,0.07)'">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"><div class="hero-blob blob1"></div><div class="hero-blob blob2"></div></div>
+  <div class="hero-inner">
+    <div class="hero-tag r">Bachelor 3 Data & IA · PSTB Paris · Promo 2027</div>
+    <h1 class="r d1">Je transforme<br>la donnée en<br><span class="grad-text">décisions.</span></h1>
+    <p class="hero-sub r d2">
+      <strong>Data Analyst disponible en alternance dès septembre 2026 à Paris.</strong><br>
+      Python · SQL · Power BI · Machine Learning · Agents IA.<br>
+      J'apporte des résultats mesurables — pas des slides vides.
+    </p>
+    <div class="btns r d3">
+      <a href="#projects" class="btn-p">↓ Voir mes projets</a>
+      <a href="#contact" class="btn-o">✉ Me contacter</a>
+      <a href="mailto:nkounga.donald@icloud.com?subject=Demande de CV" class="btn-o">↓ Télécharger mon CV</a>
+    </div>
+    <div class="stats-row r d4">
+      <div class="stat"><div class="stat-n v counter" data-val="5">0</div><div class="stat-l">Projets<br>end-to-end</div></div>
+      <div class="stat"><div class="stat-n a">10K<span style="font-size:1.5rem">+</span></div><div class="stat-l">Lignes traitées<br>ETL Python</div></div>
+      <div class="stat"><div class="stat-n g">0.958</div><div class="stat-l">AUC-ROC<br>modèle ML</div></div>
+      <div class="stat"><div class="stat-n c counter" data-val="340">0</div><div class="stat-l">Anomalies<br>corrigées DAX</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="div"></div>
+<div class="sec" id="about">
+  <div class="tag r">À propos</div>
+  <h2 class="r d1">Données, IA & impact <span class="grad-text">concret</span></h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:2rem" class="r d2">
+    <div style="background:var(--bg2);padding:1.8rem">
+      <div style="font-size:1.5rem;margin-bottom:0.7rem">🎓</div>
+      <div style="font-weight:700;margin-bottom:0.4rem">Formation</div>
+      <div style="font-size:0.85rem;color:var(--muted);line-height:1.7">Bachelor 3 Data & IA · PSTB Paris<br>Promo 2024–2027<br>BTS Génie Logiciel · ISST Douala</div>
+    </div>
+    <div style="background:var(--bg2);padding:1.8rem">
+      <div style="font-size:1.5rem;margin-bottom:0.7rem">🚀</div>
+      <div style="font-weight:700;margin-bottom:0.4rem">Entrepreneur</div>
+      <div style="font-size:0.85rem;color:var(--muted);line-height:1.7">Fondateur NovaFlow AI · Agents IA live<br>Co-fondateur HENES · PropTech Douala<br>Certifié Microsoft Excel MOS</div>
+    </div>
+    <div style="background:var(--bg2);padding:1.8rem">
+      <div style="font-size:1.5rem;margin-bottom:0.7rem">📍</div>
+      <div style="font-weight:700;margin-bottom:0.4rem">Disponibilité</div>
+      <div style="font-size:0.85rem;color:var(--muted);line-height:1.7">Paris 75017 · Île-de-France<br>Alternance dès septembre 2026<br>Stage disponible avril–juillet 2026</div>
+    </div>
+    <div style="background:var(--bg2);padding:1.8rem">
+      <div style="font-size:1.5rem;margin-bottom:0.7rem">💬</div>
+      <div style="font-weight:700;margin-bottom:0.4rem">Langues</div>
+      <div style="font-size:0.85rem;color:var(--muted);line-height:1.7">Français · Natif<br>Anglais · B2<br>Espagnol · Notions</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="div"></div>
+<div class="sec" id="projects">
+  <div class="tag r">Projets réalisés</div>
+  <h2 class="r d1">Ce que j'ai <span class="grad-text">construit</span></h2>
+  <p class="sec-desc r d2">Projets end-to-end avec données réelles et résultats mesurables.</p>
+
+  <div class="proj-grid">
+
+    <!-- SPOTIFY - SPOTLIGHT -->
+    <div class="proj-card spotlight r d1">
+      <div class="proj-top">
+        <div class="status s-done"><span class="dot"></span>Projet académique · PSTB Paris</div>
+        <div class="pname">🎵 Prédiction Succès Spotify</div>
+        <div class="pdesc">Classification binaire Hit/Non-Hit sur 952 titres Spotify 2023. Random Forest vs Régression Logistique — pipeline ML complet avec feature engineering, validation croisée 5-fold et visualisations Seaborn.</div>
+        <div class="pkpis" style="padding:1rem 0 0">
+          <div><div class="kpi-v v">0.958</div><div class="kpi-l">AUC-ROC</div></div>
+          <div><div class="kpi-v g">87.96%</div><div class="kpi-l">Exactitude</div></div>
+          <div><div class="kpi-v a">952</div><div class="kpi-l">Titres traités</div></div>
+          <div><div class="kpi-v c">5-fold</div><div class="kpi-l">Cross-validation</div></div>
+        </div>
+      </div>
+      <div class="spotify-chart">
+        <div class="chart-title">Comparaison des modèles</div>
+        <div class="model-compare">
+          <div class="model-row">
+            <div class="model-name">Random Forest ✓</div>
+            <div class="bar-wrap"><div class="bar-fill bar-v" style="width:0%" data-w="95.8"></div></div>
+            <div class="bar-pct">0.958</div>
+          </div>
+          <div class="model-row">
+            <div class="model-name">Logistic Regression</div>
+            <div class="bar-wrap"><div class="bar-fill bar-muted" style="width:0%" data-w="78"></div></div>
+            <div class="bar-pct">~0.78</div>
+          </div>
+        </div>
+        <div class="insight-box">
+          <div class="insight-label">💡 Insight clé</div>
+          <div class="insight-val">Présence en playlist Spotify = 42% de l'importance Gini. Le facteur n°1 de succès d'un titre.</div>
+        </div>
+      </div>
+      <div class="pfoot">
+        <div class="tags-row"><span class="t">Python</span><span class="t">Scikit-learn</span><span class="t">Random Forest</span><span class="t">Pandas</span><span class="t">Seaborn</span><span class="t">Kaggle</span></div>
+        <a href="https://github.com/Steeves-DK" target="_blank" class="plink">↗ GitHub</a>
+      </div>
+    </div>
+
+    <!-- NovaFlow AI -->
+    <div class="proj-card r d2">
+      <div class="proj-top">
+        <div class="status s-live"><span class="dot"></span>Live en production</div>
+        <div class="pname">🤖 NovaFlow AI</div>
+        <div class="pdesc">Plateforme d'agents IA autonomes. Automatisation de workflows métier : agents capables de raisonner, planifier et agir sans supervision humaine. Dashboard temps réel.</div>
+      </div>
+      <div class="pkpis">
+        <div><div class="kpi-v g">Live</div><div class="kpi-l">Déployé</div></div>
+        <div><div class="kpi-v a">∞</div><div class="kpi-l">Agents autonomes</div></div>
+        <div><div class="kpi-v v">API</div><div class="kpi-l">Claude + Gemini</div></div>
+      </div>
+      <div class="pfoot">
+        <div class="tags-row"><span class="t">Python</span><span class="t">Claude API</span><span class="t">React.js</span><span class="t">Make/n8n</span></div>
+        <a href="https://novaflow-ai.fr" target="_blank" class="plink">↗ novaflow-ai.fr</a>
+      </div>
+    </div>
+
+    <!-- Chômage -->
+    <div class="proj-card r d3">
+      <div class="proj-top">
+        <div class="status s-done"><span class="dot"></span>Complété</div>
+        <div class="pname">📊 Analyse Chômage Spatio-Temporelle</div>
+        <div class="pdesc">Pipeline ETL complet sur données chômage nationales. Star Schema, mesures DAX avancées (Taux N−1, Delta pts, Var%), dashboard Power BI interactif. 340+ anomalies détectées et corrigées.</div>
+      </div>
+      <div class="pkpis">
+        <div><div class="kpi-v v">10K+</div><div class="kpi-l">Lignes traitées</div></div>
+        <div><div class="kpi-v a">340+</div><div class="kpi-l">Anomalies corrigées</div></div>
+        <div><div class="kpi-v g">3</div><div class="kpi-l">Mesures DAX</div></div>
+      </div>
+      <div class="pfoot">
+        <div class="tags-row"><span class="t">Python ETL</span><span class="t">Power BI</span><span class="t">DAX</span><span class="t">Star Schema</span></div>
+        <a href="https://github.com/Steeves-DK" target="_blank" class="plink">↗ GitHub</a>
+      </div>
+    </div>
+
+    <!-- HENES -->
+    <div class="proj-card r d4">
+      <div class="proj-top">
+        <div class="status s-wip"><span class="dot"></span>En développement</div>
+        <div class="pname">🏠 HENES · PropTech Douala</div>
+        <div class="pdesc">Plateforme immobilière bilingue FR/EN ciblant Douala, Cameroun. Matching IA, chatbot Gemini Pro, analyse photos, réservations temps réel. Stack full-stack moderne.</div>
+      </div>
+      <div class="pkpis">
+        <div><div class="kpi-v v">7.5%</div><div class="kpi-l">Commission booking</div></div>
+        <div><div class="kpi-v a">IA</div><div class="kpi-l">Gemini Pro</div></div>
+        <div><div class="kpi-v g">Full</div><div class="kpi-l">Stack React+PG</div></div>
+      </div>
+      <div class="pfoot">
+        <div class="tags-row"><span class="t">React.js</span><span class="t">Node.js</span><span class="t">PostgreSQL</span><span class="t">Gemini Pro</span></div>
+        <span style="font-size:0.78rem;color:var(--a);font-weight:600">🔨 En cours</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div class="div"></div>
+<div class="sec-full" id="roadmap">
+  <div class="sec-inner">
+    <div class="tag r">Sprint · Semaine du 2 juin 2026</div>
+    <h2 class="r d1">5 projets en <span class="grad-text">une semaine</span></h2>
+    <p class="sec-desc r d2">Un projet par jour pour être incontournable sur le marché de l'alternance Data.</p>
+    <div class="road-header r d3">
+      <div class="road-h-text">
+        <div class="rt">Sprint Alternance · Semaine du 2 juin</div>
+        <div class="rs">Python · SQL · Power BI · ML · Claude API — un projet = une compétence clé recruteur</div>
+      </div>
+      <div class="road-count">5/5</div>
+    </div>
+    <div class="road-table r d4">
+      <div class="road-row">
+        <div class="rday">Lun<br>2 juin</div>
+        <div class="rname">🔍 Scraper Marché Alternance Data</div>
+        <div class="rdesc">Scraping Indeed + NLP extraction compétences + Dashboard Power BI tendances marché. Montre qu'on connaît le marché mieux que tous les autres candidats.</div>
+      </div>
+      <div class="road-row">
+        <div class="rday">Mar<br>3 juin</div>
+        <div class="rname">💳 Détection Fraude Bancaire ML</div>
+        <div class="rdesc">XGBoost + SMOTE classes déséquilibrées + Dashboard monitoring alertes. Parfait pour banques, assurances, fintech.</div>
+      </div>
+      <div class="road-row">
+        <div class="rday">Mer<br>4 juin</div>
+        <div class="rname">🏪 ETL E-Commerce + Rapport Auto</div>
+        <div class="rdesc">Pipeline SQL→Python→DWH, KPIs automatiques, rapport PDF quotidien. Prouve les skills pipeline complets end-to-end.</div>
+      </div>
+      <div class="road-row">
+        <div class="rday">Jeu<br>5 juin</div>
+        <div class="rname">📊 Dashboard KPI RH & People Analytics</div>
+        <div class="rdesc">Power BI avancé, DAX drill-through, turnover, absentéisme, coût embauche. Très recherché en entreprise.</div>
+      </div>
+      <div class="road-row">
+        <div class="rday">Ven<br>6 juin</div>
+        <div class="rname">⚡ Chatbot "Ask Your Data" — IA + SQL</div>
+        <div class="rdesc">FastAPI + Claude API + React. Questions langage naturel → SQL → réponse business. Projet différenciant, aucun autre candidat ne l'a.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STACK -->
+<div class="div"></div>
+<div class="sec" id="stack">
+  <div class="tag r">Compétences</div>
+  <h2 class="r d1">Mon <span class="grad-text">stack</span> technique</h2>
+  <p class="sec-desc r d2">Certifié Microsoft Excel MOS · Français natif · Anglais B2</p>
+  <div class="stack-table r d3">
+    <div class="stack-row">
+      <div class="stack-cat">Data Engineering</div>
+      <div class="skills">
+        <span class="sk hot">Python</span><span class="sk hot">Pandas</span><span class="sk hot">ETL Pipelines</span>
+        <span class="sk">NumPy</span><span class="sk">REST APIs</span><span class="sk">OpenPyXL</span>
+      </div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-cat">Business Intelligence</div>
+      <div class="skills">
+        <span class="sk hot">Power BI</span><span class="sk hot">DAX Avancé</span><span class="sk hot">Star Schema</span>
+        <span class="sk">Power Query</span><span class="sk">Excel MOS ✓</span>
+      </div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-cat">Bases de données</div>
+      <div class="skills">
+        <span class="sk hot">SQL</span><span class="sk hot">PostgreSQL</span>
+        <span class="sk">Supabase</span><span class="sk">Window Functions</span><span class="sk">Subqueries</span>
+      </div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-cat">Machine Learning</div>
+      <div class="skills">
+        <span class="sk hot">Scikit-learn</span><span class="sk hot">Random Forest</span>
+        <span class="sk">XGBoost</span><span class="sk">NLP</span><span class="sk">Seaborn/Matplotlib</span>
+      </div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-cat">IA & Agents</div>
+      <div class="skills">
+        <span class="sk hot">Claude API</span><span class="sk hot">Agents IA</span>
+        <span class="sk">Gemini Pro</span><span class="sk">Make/n8n</span><span class="sk">FastAPI</span>
+      </div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-cat">Dev & Outils</div>
+      <div class="skills">
+        <span class="sk hot">Git/GitHub</span><span class="sk">React.js</span>
+        <span class="sk">Node.js</span><span class="sk">Zapier</span><span class="sk">Docker (base)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="div"></div>
+<div class="sec" id="contact">
+  <div class="tag r">Contact</div>
+  <h2 class="r d1">Recrutez-moi en <span class="grad-text">alternance</span></h2>
+  <div class="contact-grid r d2">
+    <div class="contact-box">
+      <a href="mailto:nkounga.donald@icloud.com" class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div><div class="ci-lbl">Email</div><div class="ci-val">nkounga.donald@icloud.com</div></div>
+      </a>
+      <a href="tel:+33662335239" class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div><div class="ci-lbl">Téléphone</div><div class="ci-val">+33 6 62 33 52 39</div></div>
+      </a>
+      <a href="https://linkedin.com/in/nkounga-donald" target="_blank" class="contact-item">
+        <div class="contact-icon">💼</div>
+        <div><div class="ci-lbl">LinkedIn</div><div class="ci-val">linkedin.com/in/nkounga-donald</div></div>
+      </a>
+      <a href="https://novaflow-ai.fr" target="_blank" class="contact-item">
+        <div class="contact-icon">🤖</div>
+        <div><div class="ci-lbl">Projet live</div><div class="ci-val">novaflow-ai.fr</div></div>
+      </a>
+      <a href="https://github.com/Steeves-DK" target="_blank" class="contact-item">
+        <div class="contact-icon">🐙</div>
+        <div><div class="ci-lbl">GitHub</div><div class="ci-val">github.com/Steeves-DK</div></div>
+      </a>
+    </div>
+    <div class="cta-box">
+      <div class="cta-avail"><span style="width:8px;height:8px;border-radius:50%;background:#4ade80;animation:blink 1.5s infinite;display:block"></span>Disponible maintenant</div>
+      <div class="cta-h">Prêt à intégrer votre équipe data</div>
+      <p class="cta-p">Alternance 3j/semaine en entreprise · Septembre 2026 · Paris & IDF<br>Stage également disponible avril – juillet 2026.</p>
+      <a href="mailto:nkounga.donald@icloud.com?subject=Alternance Data Analyst 2026" class="btn-white">✉ Envoyer un message</a>
+      <a href="mailto:nkounga.donald@icloud.com?subject=Demande CV - Donald Nkounga" class="btn-ghost">↓ Demander mon CV</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-l">© 2026 Donald Nkounga · Data Analyst & IA · Paris 75017</div>
+  <div class="foot-links">
+    <a href="https://linkedin.com/in/nkounga-donald" target="_blank">LinkedIn</a>
+    <a href="https://github.com/Steeves-DK" target="_blank">GitHub</a>
+    <a href="https://novaflow-ai.fr" target="_blank">NovaFlow AI</a>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:0.1});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+
+// Counter
+const counters=document.querySelectorAll('.counter');
+const cio=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){animCount(x.target);cio.unobserve(x.target)}})},{threshold:0.5});
+counters.forEach(c=>cio.observe(c));
+function animCount(el){
+  const target=parseInt(el.dataset.val);let cur=0;
+  const step=Math.max(1,Math.floor(target/60));
+  const t=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=cur+(target>=340?'+':'');if(cur>=target)clearInterval(t)},16);
+}
+
+// Bar animation
+const bars=document.querySelectorAll('.bar-fill');
+const bio=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.style.width=x.target.dataset.w+'%';bio.unobserve(x.target)}})},{threshold:0.5});
+bars.forEach(b=>bio.observe(b));
+
+// Tilt on project cards
+document.querySelectorAll('.proj-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5;
+    const y=(e.clientY-r.top)/r.height-0.5;
+    card.style.transform=`translateY(-6px) rotateX(${-y*6}deg) rotateY(${x*6}deg)`;
+    card.style.transition='transform 0.1s';
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='';card.style.transition='transform 0.4s ease'});
+});
+</script>
+</body>
+</html>
