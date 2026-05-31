@@ -1,6 +1,6 @@
 # Donald Nkounga · Data Analyst & IA
 
-> Portfolio disponible sur : **https://Steeves-DK.github.io/portfolio**
+> Portfolio disponible sur : **https://Nkounga-donald12.github.io/Portfolio**
 
 Étudiant Bachelor 3 Data & IA · PSTB Paris · Disponible en alternance septembre 2026
 
